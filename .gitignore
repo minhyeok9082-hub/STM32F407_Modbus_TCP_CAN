@@ -1,0 +1,27 @@
+# Build outputs
+Debug/
+Release/
+*.bak
+*.o
+*.d
+*.su
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+
+# IDE files
+.settings/
+.project
+.cproject
+.mxproject
+*.launch
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Scripts
+git_auto_sync.ps1

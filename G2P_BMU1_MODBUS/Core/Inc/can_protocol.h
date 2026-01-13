@@ -1,0 +1,151 @@
+/*
+ * can.h
+ *
+ *  Created on: Dec 11, 2023
+ *      Author: User
+ */
+
+#ifndef INC_CAN_PROTOCOL_H_
+#define INC_CAN_PROTOCOL_H_
+
+#define DIP_GPIO_Port 		GPIOE
+#define DIP_SW_CHANNEL 		2
+
+#define CAN_ADDRESS_CHANNEL 10
+#define BMU1_VOL1_ADDRESS_CHANNEL 28
+#define BMU1_VOL2_ADDRESS_CHANNEL 28
+#define BMU1_TEMP1_ADDRESS_CHANNEL 14
+#define BMU1_TEMP2_ADDRESS_CHANNEL 14
+//#define BMU2_VOL_ADDRESS_CHANNEL 29
+//#define BMU2_TEMP_ADDRESS_CHANNEL 15
+
+#define CAN_LEN 8
+
+#undef EXTERN
+#ifdef CAN_PROTOCOL_C_
+#define EXTERN
+uint16_t INITIAL_CAN2_ADDRESS;
+/*
+ * can_address[0] : 0.1s
+ * can_address[1-2] : 1s
+ * can_address[3-10] : Response
+ */
+
+//[★] 여기가 캔 프로토콜 지정하는 곳인듯!!!
+uint16_t can_address[CAN_ADDRESS_CHANNEL]={
+0b001111111101,0b001111111110,0b001111111111,0b010000000000,0b001010000000,
+0b001010100000,0b001011000000,0b001011100000,0b001100000000,0b001100100000,
+};
+
+//[★] BMU1 RACK1 VOLTAGE 프로토콜 : 1029~1056
+uint16_t CAN_BMU1_Rack1_Voltage_All_address[BMU1_VOL1_ADDRESS_CHANNEL]={
+        0b010000000101,0b010000000110,0b010000000111,0b010000001000,0b010000001001,
+        0b010000001010,0b010000001011,0b010000001100,0b010000001101,0b010000001110,
+        0b010000001111,0b010000010000,0b010000010001,0b010000010010,0b010000010011,
+        0b010000010100,0b010000010101,0b010000010110,0b010000010111,0b010000011000,
+        0b010000011001,0b010000011010,0b010000011011,0b010000011100,0b010000011101,
+        0b010000011110,0b010000011111,0b010000100000
+};
+
+
+//[★] BMU1 RACK2 VOLTAGE 프로토콜 : 1057~1084
+uint16_t CAN_BMU1_Rack2_Voltage_All_address[BMU1_VOL2_ADDRESS_CHANNEL]={
+        0b010000100001,0b010000100010,0b010000100011,0b010000100100,0b010000100101,
+        0b010000100110,0b010000100111,0b010000101000,0b010000101001,0b010000101010,
+        0b010000101011,0b010000101100,0b010000101101,0b010000101110,0b010000101111,
+        0b010000110000,0b010000110001,0b010000110010,0b010000110011,0b010000110100,
+        0b010000110101,0b010000110110,0b010000110111,0b010000111000,0b010000111001,
+        0b010000111010,0b010000111011,0b010000111100
+};
+
+
+// [★] BMU1 RACK1 TEMP 프로토콜 : 1085~1098
+uint16_t CAN_BMU1_Rack1_Temp_All_address[BMU1_TEMP1_ADDRESS_CHANNEL]={
+        0b010000111101,0b010000111110,0b010000111111,0b010001000000,0b010001000001,
+        0b010001000010,0b010001000011,0b010001000100,0b010001000101,0b010001000110,
+        0b010001000111,0b010001001000,0b010001001001,0b010001001010
+};
+
+
+// [★] BMU1 RACK2 TEMP 프로토콜 : 1099~1112
+uint16_t CAN_BMU1_Rack2_Temp_All_address[BMU1_TEMP2_ADDRESS_CHANNEL]={
+        0b010001001011,0b010001001100,0b010001001101,0b010001001110,0b010001001111,
+        0b010001010000,0b010001010001,0b010001010010,0b010001010011,0b010001010100,
+        0b010001010101,0b010001010110,0b010001010111,0b010001011000
+};
+
+CAN_FilterTypeDef sFilterConfig;
+CAN_TxHeaderTypeDef can2TxHeader;
+CAN_RxHeaderTypeDef can2RxHeader;
+uint32_t TxMailBox;
+uint8_t can2Tx0Data[CAN_LEN] = {0,};
+uint8_t can2Rx0Data[CAN_LEN] = {0,};
+uint32_t CAN_RX_ADDRESS = 0;
+uint32_t CAN_RX_LEN = 0;
+uint8_t can_index = 0;
+uint16_t Target_Voltage = 0;
+uint16_t uw_test_target_volt = 0;
+
+uint8_t can_error = 0;
+uint8_t BMS_STATUS = 0;
+uint8_t BMS_BAL_STATUS[3] = {0,};
+uint8_t Fault_Info = 0;
+uint16_t can_0x405_val0 = 0;
+#else //CAN_PROTOCOL_C_
+#define EXTERN extern
+EXTERN uint16_t INITIAL_CAN2_ADDRESS;
+EXTERN uint16_t can_address[CAN_ADDRESS_CHANNEL];
+EXTERN CAN_FilterTypeDef sFilterConfig;
+EXTERN CAN_TxHeaderTypeDef can2TxHeader;
+EXTERN CAN_RxHeaderTypeDef can2RxHeader;
+EXTERN uint32_t TxMailBox;
+EXTERN uint8_t can2Tx0Data[CAN_LEN];
+EXTERN uint8_t can2Rx0Data[CAN_LEN];
+EXTERN uint32_t CAN_RX_ADDRESS;
+EXTERN uint32_t CAN_RX_LEN;
+EXTERN uint8_t can_index;
+EXTERN uint16_t Target_Voltage;
+EXTERN uint16_t uw_test_target_volt;
+EXTERN uint8_t can_error;
+EXTERN uint8_t BMS_STATUS;
+EXTERN uint8_t BMS_BAL_STATUS[3];
+EXTERN uint8_t Fault_Info;
+EXTERN uint16_t can_0x405_val0;
+
+EXTERN uint16_t CAN_BMU1_Rack1_Voltage_All_address[BMU1_VOL1_ADDRESS_CHANNEL];
+EXTERN uint16_t CAN_BMU1_Rack1_Temp_All_address[BMU1_TEMP1_ADDRESS_CHANNEL];
+EXTERN uint16_t CAN_BMU1_Rack2_Voltage_All_address[BMU1_VOL2_ADDRESS_CHANNEL];
+EXTERN uint16_t CAN_BMU1_Rack2_Temp_All_address[BMU1_TEMP2_ADDRESS_CHANNEL];
+
+
+//EXTERN uint16_t CAN_BMU2_Rack_Voltage_All_address[BMU2_VOL_ADDRESS_CHANNEL];
+//EXTERN uint16_t CAN_BMU2_Rack_Temp_All_address[BMU2_TEMP_ADDRESS_CHANNEL];
+
+
+
+//EXTERN char can_rx_check_flag;
+//EXTERN uint32_t _10msec_counter; // 100ms timer flag
+#endif //CAN_PROTOCOL_C_
+
+void initial_can_address(void);
+void can_100ms_trans(void);
+void _1s_function(void);
+void can_response(void);
+void can_index_cal(void);
+void can_1s_trans_bal(void);
+void can_1s_trans_data(void);
+void can_response_request(void);
+void can_1s_trans_func(void);
+void test_can(void);
+
+
+//[★] BMU1 셀 데이터 전체 보내기!!
+void CAN_BMU1_Rack1_Voltage_All(void);
+void CAN_BMU1_Rack1_Temp_All(void);
+void CAN_BMU1_Rack2_Voltage_All(void);
+void CAN_BMU1_Rack2_Temp_All(void);
+
+//[★] BMU2 셀 데이터 전체 보내기!!
+void can_request_bmu2_1s_tx(void);
+
+#endif /* INC_CAN_PROTOCOL_H_ */
